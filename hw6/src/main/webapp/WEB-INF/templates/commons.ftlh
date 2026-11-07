@@ -1,5 +1,6 @@
 <#-- @ftlvariable name="user" type="ru.itmo.wp.model.domain.User" -->
 <#-- @ftlvariable name="message" type="java.lang.String" -->
+<#-- @ftlvariable name="userCount" type="int" -->
 <#macro page>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,6 +37,7 @@
         <ul>
             <li><a href="/index">Home</a></li>
             <li><a href="/users">Users</a></li>
+            <li><a href="/talks">Talks</a></li>
         </ul>
     </nav>
 </header>
@@ -59,7 +61,11 @@
     </main>
 </div>
 <footer>
+<<<<<<< HEAD
     <a href="/index">Codeforces</a> &copy; by Mike Mirzayanov
+=======
+    <a href="/index">Codeforces</a> &copy; 2022 by Mike Mirzayanov (Количество пользователей: ${userCount})
+>>>>>>> 4375a39 (add solution for hw6)
 </footer>
 <#if message??>
 <script>

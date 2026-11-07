@@ -8,6 +8,7 @@ import ru.itmo.wp.model.exception.ValidationException;
 import ru.itmo.wp.web.annotation.Json;
 import ru.itmo.wp.web.exception.NotFoundException;
 import ru.itmo.wp.web.exception.RedirectException;
+import ru.itmo.wp.web.page.BasePage;
 import ru.itmo.wp.web.page.IndexPage;
 import ru.itmo.wp.web.page.NotFoundPage;
 
@@ -155,7 +156,13 @@ public class FrontServlet extends HttpServlet {
 
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         Map<String, Object> view = new HashMap<>();
-        putUser(request, view);
+
+        try {
+            ((BasePage) page).before(request, view);
+        } catch (RedirectException e) {
+            response.sendRedirect(e.getLocation());
+            return;
+        }
 
         try {
             method.setAccessible(true);
@@ -188,6 +195,7 @@ public class FrontServlet extends HttpServlet {
                 throw new ServletException("Unable to run action [pageClass=" + pageClass + ", method=" + method + "].", e);
             }
         }
+        ((BasePage) page).after(request, view);
 
         if (json) {
             writeJson(response, view);
@@ -202,6 +210,7 @@ public class FrontServlet extends HttpServlet {
         }
     }
 
+<<<<<<< HEAD
     private void writeJson(HttpServletResponse response, Map<String, Object> view) throws IOException {
         response.setContentType(APPLICATION_JSON_MIME_TYPE);
         response.getWriter().print(new Gson().toJson(view));
@@ -214,6 +223,8 @@ public class FrontServlet extends HttpServlet {
         }
     }
 
+=======
+>>>>>>> 4375a39 (add solution for hw6)
     private static final class Route {
         private static final String DEFAULT_ACTION = "action";
 
