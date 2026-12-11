@@ -19,7 +19,7 @@
                         <select id="targetId" name="targetId">
                             <#list users as u>
                                 <#if user?? && user.id != u.id>
-                                    <option value="${u.id}">${u.login}</option>
+                                    <option value="${u.id?c}">${u.login}</option>
                                 </#if>
                             </#list>
                         </select>

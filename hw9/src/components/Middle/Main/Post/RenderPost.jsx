@@ -34,7 +34,7 @@ const RenderPost = ({
 
     const renderComment = (comment) => {
         const listOfLines = comment.split('\n');
-        return listOfLines.map(line => <p>{line}</p>);
+        return listOfLines.map((line, index) => <p key={index}>{line}</p>);
     };
 
     const commentForm = user && (<div className="form">

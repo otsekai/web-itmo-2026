@@ -14,7 +14,7 @@ const Register = ({
 
     const onRegister = useCallback(() => {
         const login = loginInputRef.current.value;
-        const name = nameInputRef.current.value;
+        const name = nameInputRef.current.value.trim();
         const password = passwordInputRef.current.value;
 
         if (login.trim().length === 0 || password.length === 0) {
@@ -33,11 +33,11 @@ const Register = ({
         if (checkUnique) {
             setError('User with such login already exists');
         } else {
-            const newUser = createUser({
+            createUser({
                 login: login,
                 name: name,
             });
-            setUser(newUser);
+            setUser(null);
             setPage('index');
         }
     }, [users, createUser, setUser, setPage]);

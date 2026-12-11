@@ -61,11 +61,7 @@
     </main>
 </div>
 <footer>
-<<<<<<< HEAD
-    <a href="/index">Codeforces</a> &copy; by Mike Mirzayanov
-=======
     <a href="/index">Codeforces</a> &copy; 2022 by Mike Mirzayanov (Количество пользователей: ${userCount})
->>>>>>> 4375a39 (add solution for hw6)
 </footer>
 <#if message??>
 <script>

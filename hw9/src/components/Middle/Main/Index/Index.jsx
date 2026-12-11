@@ -6,7 +6,7 @@ const Index = ({
     openPost
 }) => {
     return posts.map(post => {
-        return <RenderPost post={post} openPost={openPost} />;
+        return <RenderPost key={post.id} post={post} openPost={openPost} />;
     });
 };
 

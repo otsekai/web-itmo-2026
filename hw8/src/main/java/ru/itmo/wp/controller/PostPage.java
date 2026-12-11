@@ -13,9 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 import ru.itmo.wp.domain.Post;
-import ru.itmo.wp.domain.Role;
 import ru.itmo.wp.dto.CommentForm;
-import ru.itmo.wp.security.AnyRole;
 import ru.itmo.wp.security.Guest;
 import ru.itmo.wp.service.CommentService;
 import ru.itmo.wp.service.PostService;
@@ -38,7 +36,6 @@ public class PostPage extends Page {
         return "PostPage";
     }
 
-    @AnyRole({Role.Name.WRITER, Role.Name.ADMIN})
     @PostMapping("/post/{stringId}")
     public String writeCommentPost(
             @PathVariable String stringId,

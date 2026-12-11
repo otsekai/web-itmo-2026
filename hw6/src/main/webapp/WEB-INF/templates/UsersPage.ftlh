@@ -14,26 +14,17 @@
             </tr>
             </thead>
             <tbody>
-<<<<<<< HEAD
             <#list users as u>
                 <tr>
                     <td>${u.id}</td>
                     <td>${u.login}</td>
+                    <td>${u.email}</td>
                     <td>${u.creationTime?datetime}</td>
                 </tr>
             <#else>
                 <tr class="noData">
-                    <td colspan="3">No data</td>
+                    <td colspan="4">No data</td>
                 </tr>
-=======
-            <#list users as user>
-            <tr>
-                <td>${user.id}</td>
-                <td>${user.login}</td>
-                <td>${user.email}</td>
-                <td>${user.creationTime}</td>
-            </tr>
->>>>>>> 4375a39 (add solution for hw6)
             </#list>
             </tbody>
         </table>

@@ -53,7 +53,7 @@ public class NoticePage extends Page {
         noticeService.save(noticeForm);
         setMessage(httpSession, "Congrats, you have made a notice!");
 
-        return "redirect:";
+        return "redirect:/notice";
     }
 
 }

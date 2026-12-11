@@ -32,7 +32,7 @@ function App({
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
-            const maxId = Math.max(...posts.map((post) => post.id)) + 1;
+            const maxId = Math.max(0, ...posts.map((post) => post.id)) + 1;
             return [...posts, {
                 ...post,
                 id: maxId,
@@ -43,7 +43,7 @@ function App({
 
     const createUser = useCallback((user) => {
         setUsers((users) => {
-            const maxId = Math.max(...users.map((user) => user.id)) + 1;
+            const maxId = Math.max(0, ...users.map((user) => user.id)) + 1;
             return [...users, {
                 ...user,
                 id: maxId
@@ -99,6 +99,7 @@ function App({
 
                 return (
                     <Post
+                        key={postId}
                         post={post}
                         user={user}
                         makeComment={makeComment}
@@ -114,6 +115,8 @@ function App({
                 return (<WritePost createPost={createPost} setPage={setPage} />);
             case 'users':
                 return (<Users users={users} />);
+            default:
+                return (<Index posts={sortedPosts} openPost={openPost} />);
         }
     };
 

@@ -64,25 +64,14 @@ public class UserService {
         userRepository.save(user, getPasswordSha(password));
     }
 
-<<<<<<< HEAD
-    public void validateEnter(String login, String password) throws ValidationException {
-        if (Strings.isNullOrEmpty(login)) {
-            throw new ValidationException("Login is required");
+    public User validateEnter(String loginOrEmail, String password) throws ValidationException {
+        if (Strings.isNullOrEmpty(loginOrEmail)) {
+            throw new ValidationException("Login or email is required");
         }
         if (Strings.isNullOrEmpty(password)) {
             throw new ValidationException("Password is required");
         }
-        if (findByLoginAndPassword(login, password) == null) {
-=======
-    private String getPasswordSha(String password) {
-        return Hashing.sha256().hashBytes((PASSWORD_SALT + password).getBytes(StandardCharsets.UTF_8)).toString();
-    }
 
-    public List<User> findAll() {
-        return userRepository.findAll();
-    }
-
-    public User validateEnter(String loginOrEmail, String password) throws ValidationException {
         User user;
         String passwordSha = getPasswordSha(password);
         if (isEmail(loginOrEmail)) {
@@ -91,7 +80,6 @@ public class UserService {
             user = userRepository.findByLoginAndPasswordSha(loginOrEmail, passwordSha);
         }
         if (user == null) {
->>>>>>> 4375a39 (add solution for hw6)
             throw new ValidationException("Invalid login or password");
         }
 

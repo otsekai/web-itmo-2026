@@ -1,6 +1,7 @@
 package ru.itmo.wp.controller;
 
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Set;
 
 import org.springframework.stereotype.Controller;
@@ -9,7 +10,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import ru.itmo.wp.domain.Post;
 import ru.itmo.wp.domain.Role;
 import ru.itmo.wp.dto.PostForm;
 import ru.itmo.wp.security.AnyRole;
@@ -35,22 +35,22 @@ public class WritePostPage extends Page {
 
     @AnyRole({Role.Name.WRITER, Role.Name.ADMIN})
     @PostMapping("/writePost")
-    public String writePostPost(@Valid @ModelAttribute("post") PostForm postForm,
+    public String writePostPost(@Valid @ModelAttribute("postForm") PostForm postForm,
                                 BindingResult bindingResult,
                                 HttpSession httpSession) {
         Set<String> tags = new LinkedHashSet<>();
         String rawTags = postForm.getTags() == null ? "" : postForm.getTags();
 
-        for (String name : rawTags.split("\\s+")) {
+        for (String name : rawTags.split("(?U)\\s+")) {
             if (name.isEmpty()) {
                 continue;
             }
-            if (!name.matches("[a-z]{1,255}")) {
+            if (!name.matches("[A-Za-z]{1,255}")) {
                 bindingResult.rejectValue("tags", "tags.invalid-format-value",
-                        "Tags must be form 1 to 255 letters and of Latin symbols");
+                        "Tags must contain 1 to 255 Latin letters");
                 break;
             }
-            tags.add(name);
+            tags.add(name.toLowerCase(Locale.ROOT));
         }
 
         if (bindingResult.hasErrors()) {

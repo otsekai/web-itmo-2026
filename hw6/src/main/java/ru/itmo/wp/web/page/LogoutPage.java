@@ -9,12 +9,6 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.Map;
 
 @SuppressWarnings({"unused"})
-<<<<<<< HEAD
-public class LogoutPage {
-    private void action(HttpServletRequest request, Map<String, Object> view) {
-        request.getSession().removeAttribute("user");
-        request.getSession().setAttribute("message", "Good bye. Hope to see you soon!");
-=======
 public class LogoutPage extends BasePage {
     protected void action(HttpServletRequest request, Map<String, Object> view) {
         User user = super.getUser();
@@ -29,7 +23,6 @@ public class LogoutPage extends BasePage {
         super.removeUser();
         super.setMessage("Good bye. Hope to see you soon!");
 
->>>>>>> 4375a39 (add solution for hw6)
         throw new RedirectException("/index");
     }
 }

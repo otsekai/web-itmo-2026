@@ -8,6 +8,8 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.junit.Test;
+import org.junit.Before;
+import org.junit.After;
 import org.junit.runner.RunWith;
 
 import java.io.ByteArrayInputStream;
@@ -34,7 +36,17 @@ public class TestA {
     @TestServer
     private static EmbeddedTomcat tomcat;
 
-    private final CloseableHttpClient httpClient = HttpClients.createMinimal();
+    private CloseableHttpClient httpClient;
+
+    @Before
+    public void prepareClient() {
+        httpClient = TestUtils.createClientWithPassedCaptcha(tomcat, false);
+    }
+
+    @After
+    public void closeClient() throws IOException {
+        httpClient.close();
+    }
 
     private CloseableHttpResponse doGet(String url) throws IOException {
         HttpGet request = new HttpGet(tomcat.getUrl() + url);

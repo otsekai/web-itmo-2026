@@ -43,7 +43,7 @@ public class Notice {
     }
 
     public List<String> getContent() {
-        return Arrays.stream(content.split("\\r?\\n|\\r")).toList();
+        return Arrays.asList(content.split("\\r?\\n|\\r"));
     }
 
     public void setContent(String content) {

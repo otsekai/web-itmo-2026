@@ -1,9 +1,5 @@
-<<<<<<< HEAD
-<#-- @ftlvariable name="login" type="java.lang.String" -->
-=======
 <#-- @ftlvariable name="loginOrEmail" type="java.lang.String" -->
 <#-- @ftlvariable name="password" type="java.lang.String" -->
->>>>>>> 4375a39 (add solution for hw6)
 <#-- @ftlvariable name="error" type="java.lang.String" -->
 <#import "commons.ftlh" as c>
 

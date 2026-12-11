@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
-import java.util.Objects;
+import java.util.HashSet;
 import java.util.Set;
 
 public class StaticServlet extends HttpServlet {
@@ -18,10 +18,19 @@ public class StaticServlet extends HttpServlet {
     @Override
     public void init() throws ServletException {
         super.init();
-        WHITELIST = Set.of(
-                Objects.requireNonNull(getSourceRoot()).getAbsolutePath(),
-                getServletContext().getRealPath("/static")
-        );
+        WHITELIST = new HashSet<>();
+        try {
+            File sourceRoot = getSourceRoot();
+            if (sourceRoot != null) {
+                WHITELIST.add(sourceRoot.getCanonicalPath());
+            }
+            String deployedRoot = getServletContext().getRealPath("/static");
+            if (deployedRoot != null) {
+                WHITELIST.add(new File(deployedRoot).getCanonicalPath());
+            }
+        } catch (IOException e) {
+            throw new ServletException("Can't resolve static directories", e);
+        }
     }
 
     @Override
@@ -64,7 +73,7 @@ public class StaticServlet extends HttpServlet {
         }
 
         for (String whitelist : WHITELIST) {
-            if (uri.startsWith(whitelist)) {
+            if (uri.startsWith(whitelist + File.separator)) {
                 return true;
             }
         }
@@ -74,7 +83,11 @@ public class StaticServlet extends HttpServlet {
     private File findFile(String uri) {
         File file = findInSrcDir(uri);
         if (file == null || !file.exists() || !file.isFile()) {
-            file = new File(getServletContext().getRealPath("/static"), uri);
+            String deployedRoot = getServletContext().getRealPath("/static");
+            if (deployedRoot == null) {
+                return null;
+            }
+            file = new File(deployedRoot, uri);
         }
 
         if (!file.exists() || !file.isFile() || !checkUri(file)) {
