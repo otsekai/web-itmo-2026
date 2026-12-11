@@ -39,14 +39,21 @@ public class PostPage extends Page {
     }
 
     @AnyRole({Role.Name.WRITER, Role.Name.ADMIN})
-    @PostMapping("/post/{id}")
+    @PostMapping("/post/{stringId}")
     public String writeCommentPost(
-            @PathVariable Long id,
+            @PathVariable String stringId,
             @Valid @ModelAttribute("commentForm") CommentForm commentForm,
             BindingResult bindingResult,
             Model model,
             HttpSession httpSession
     ) {
+        Long id;
+        try {
+            id = Long.parseLong(stringId);
+        } catch (final NumberFormatException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Wrong argument: [" + e + "]");
+        }
+
         Post post = findPostOrThrow(id);
 
         if (bindingResult.hasErrors()) {

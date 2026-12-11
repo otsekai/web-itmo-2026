@@ -22,16 +22,16 @@
                 </tr>
             <#else>
                 <#list users as user>
-                <tr>
-                    <td class="id">${user.id}</td>
-                    <td class="login">${user.login}</td>
-                    <td class="roles">
-                    <#list user.roles as role>
-                        ${role.name}<#if role_has_next>,</#if>
-                    </#list>
-                </td>
-                    <td class="creationTime">${user.creationTime}</td>
-                </tr>
+                    <tr>
+                        <td class="id">${user.id}</td>
+                        <td class="login">${user.login}</td>
+                        <td class="roles">
+                            <#list user.roles as role>
+                                ${role.name}<#if role_has_next>,</#if>
+                            </#list>
+                        </td>
+                        <td class="creationTime">${user.creationTime}</td>
+                    </tr>
                 </#list>
             </#if>
             </tbody>

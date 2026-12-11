@@ -1,28 +1,42 @@
 import React from 'react';
 
-const Navigation = ({user, setPage}) => {
+const Navigation = ({
+    user,
+    setPage
+}) => {
     return (
         <nav>
             <ul>
                 <li>
                     <a href="" onClick={(event) => {
-                        event.preventDefault()
+                        event.preventDefault();
+                        setPage('index');
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li>
+                    <a href="" onClick={(event) => {
+                        event.preventDefault();
+                        setPage('users');
+                    }}>Users</a>
+                </li>
                 {user
                     ?
                     <li>
-                        <a href="" onClick={(event)=>{
-                            event.preventDefault()
-                            setPage('writePost')
+                        <a href="" onClick={(event) => {
+                            event.preventDefault();
+                            setPage('writePost');
                         }}>
                             Write Post
                         </a>
                     </li>
                     : null
                 }
-                <li><a href="">Posts</a></li>
+                <li>
+                    <a href="" onClick={(event) => {
+                        event.preventDefault();
+                        setPage('index');
+                    }}>Posts</a>
+                </li>
             </ul>
         </nav>
     );

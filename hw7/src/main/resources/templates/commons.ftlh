@@ -48,7 +48,9 @@
                         Pay attention
                     </div>
                     <div class="body">
-                        ${notice.content}
+                        <#list notice.content as line>
+                            <p>${line}</p>
+                        </#list>
                     </div>
                     <div class="footer">
                         <a href="#">View all</a>

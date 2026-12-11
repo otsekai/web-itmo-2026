@@ -37,5 +37,10 @@ export const data = {
             login: 'ghstfc',
             name: 'Max Merkulov'
         },
+        {
+            id: 4,
+            login: 'test',
+            name: 'Test Testov'
+        },
     ]
 }

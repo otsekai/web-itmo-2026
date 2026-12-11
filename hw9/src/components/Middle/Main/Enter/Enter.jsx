@@ -21,7 +21,7 @@ const Enter = ({users, setUser, setPage}) => {
             setUser(loggedIn)
             setPage('index')
         }
-    }, [])
+    }, [users, setUser, setPage])
 
     return (
         <div className="enter form-box">
@@ -59,7 +59,7 @@ const Enter = ({users, setUser, setPage}) => {
                         </div>
                     </div>
                     {error
-                        ? <div className={'error'}>{error}</div>
+                        ? <div className="error">{error}</div>
                         : null
                     }
                     <div className="button-field">

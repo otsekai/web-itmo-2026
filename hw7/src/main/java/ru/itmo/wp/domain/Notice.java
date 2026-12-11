@@ -1,6 +1,8 @@
 package ru.itmo.wp.domain;
 
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -26,7 +28,7 @@ public class Notice {
     @NotNull
     @NotEmpty
     @Lob
-    @Size(min = 1, max = 5)
+    @Size(min = 1, max = 1500)
     private String content;
 
     @CreationTimestamp
@@ -40,8 +42,8 @@ public class Notice {
         this.id = id;
     }
 
-    public String getContent() {
-        return content;
+    public List<String> getContent() {
+        return Arrays.stream(content.split("\\r?\\n|\\r")).toList();
     }
 
     public void setContent(String content) {
